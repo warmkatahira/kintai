@@ -57,6 +57,8 @@ class KintaiReportDownloadController extends Controller
         $paid_leaves = $KintaiReportDownloadService->getPaidLeaves($employees, $start_end_of_month['start'], $start_end_of_month['end']);
         // 時給計算(通常・残業・深夜残業・有給)を取得
         $wages = $KintaiReportDownloadService->getWages($kintais, $over40, $paid_leaves);
+        // 表紙に記載するパートの合計人数・合計金額を取得
+        $part_total = $KintaiReportDownloadService->getPartTotal($kintais, $wages);
         // 対象月の祝日を取得
         $holidays = $KintaiReportDownloadService->getHolidays($start_end_of_month['start'], $start_end_of_month['end']);
         // 日付情報を取得
@@ -74,6 +76,7 @@ class KintaiReportDownloadController extends Controller
             'date_info' => $date_info,
             'paid_leaves' => $paid_leaves,
             'wages' => $wages,
+            'part_total' => $part_total,
         ]);
     }
 }

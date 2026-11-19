@@ -253,6 +253,25 @@ class KintaiReportDownloadService
         return $wages;
     }
 
+    // 表紙に記載するパートの合計人数・合計金額を取得
+    // 1人あたりの金額 = 通常 + 残業 + 深夜残業 + 有給 + 交通費(勤怠表の計算欄の合計と同じ)
+    // 時給単価が未設定の従業員は計算欄の合計も空欄のため含めない
+    // 金額が0円の従業員は人数に含めない
+    public function getPartTotal($kintais, $wages)
+    {
+        $total_employee = 0;
+        $total_amount = 0;
+        foreach ($wages as $employee_id => $wage) {
+            $amount = collect($wage)->sum(fn($row) => $row['amount'] ?? 0)
+                    + $kintais[$employee_id]['commuting_allowance']['total'];
+            if ($amount > 0) {
+                $total_employee++;
+                $total_amount += $amount;
+            }
+        }
+        return compact('total_employee', 'total_amount');
+    }
+
     // 交通費を計算(パートのみ)
     // 戻り値: ['type' => 支給形態, 'unit_price' => 単価(月額固定はnull), 'days' => 日数(月額固定はnull), 'total' => 金額]
     public function getCommutingAllowance($employee, $month_kintais, $working_days)

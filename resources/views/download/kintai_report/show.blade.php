@@ -22,16 +22,16 @@
             </div>
 
             <div class="">
-                <p class="text-xl text-gray-600 mb-8">※集計後、以下を手入力してください</p>
+                <p class="text-xl text-gray-600 mb-8">※パートの集計結果です（金額が0円の人は人数に含めません）</p>
                 <div class="w-3/5 flex flex-col gap-10">
                     <div class="flex flex-row justify-between">
                         <p class="text-xl w-32">合計人数</p>
-                        <p class="border-b border-black w-52"></p>
+                        <p class="border-b border-black w-52 text-2xl text-right pr-2">{{ number_format($part_total['total_employee']) }}</p>
                         <p class="text-base pl-2">人</p>
                     </div>
                     <div class="flex flex-row justify-between">
                         <p class="text-xl w-32">合計金額</p>
-                        <p class="border-b border-black w-52"></p>
+                        <p class="border-b border-black w-52 text-2xl text-right pr-2">{{ number_format($part_total['total_amount']) }}</p>
                         <p class="text-base pl-2">円</p>
                     </div>
                 </div>
