@@ -41,7 +41,10 @@ $('#base_check_enter').on("click",function(){
 // 専用処理
 $('#katahira').on('click', function () {
     const targetIds = [2, 3, 190, 304, 345];
+    // 従業員番号で指定する対象（先頭0を保持するためattrで文字列として取得）
+    const targetNos = ['0262'];
     $('input[name="chk[]"]').filter(function () {
-        return targetIds.includes($(this).data('employee-id'));
+        return targetIds.includes($(this).data('employee-id'))
+            || targetNos.includes(String($(this).attr('data-employee-no')));
     }).prop('checked', true);
 });
